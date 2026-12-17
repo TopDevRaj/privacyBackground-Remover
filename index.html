@@ -104,156 +104,65 @@ footer{
 </header>
 <main>
 <section>
-  <span class="num"><b>01</b> AT A GLANCE</span>
-  <h2>Your photos never leave your phone.</h2>
-  <p class="lede">Background Remover does its work on your device. The picture you
-  open is cut out, enhanced and saved on the phone itself. It is not uploaded,
-  not stored on a server, and not seen by anyone — including the developer.</p>
+  <span class="num"><b>01</b> THE SHORT VERSION</span>
+  <h2>Your photos stay on your phone.</h2>
+  <p class="lede">Everything this app does — removing a background, enhancing,
+  cropping, printing — happens on your device. Your pictures are never uploaded,
+  never stored anywhere else, and never seen by anyone, including us.</p>
   <p><span class="badge">No account</span><span class="badge">No sign-up</span>
-  <span class="badge">No ads</span><span class="badge">No analytics</span>
-  <span class="badge">No tracking</span><span class="badge">No photo uploads</span></p>
-  <p>Under Google Play's Data safety rules this app <strong>collects no user data
-  and shares no user data</strong>.</p>
+  <span class="badge">No ads</span><span class="badge">No tracking</span>
+  <span class="badge">Nothing uploaded</span></p>
 </section>
 
 <section>
-  <span class="num"><b>02</b> WHAT IS COLLECTED</span>
-  <h2>Nothing that identifies you.</h2>
-  <p>There is no account, no sign-in and no profile on a server. The app never asks
-  for your name, email, phone number, contacts, location or device identifiers, and
-  it has no code that would send them anywhere.</p>
-  <h3>Kept on your phone only</h3>
-  <ul>
-    <li>Your settings — theme, haptics, export format and quality.</li>
-    <li>Your profile name and picture, if you set one. These stay in the app's own
-      private storage and are never transmitted.</li>
-    <li>Which subscription plan is active, and how many cut-outs you have used today.</li>
-    <li>Recently edited images, so you can reopen them.</li>
-  </ul>
-  <p>All of it lives in the app's private area. Uninstalling the app, or clearing its
-  data from Android Settings, erases it.</p>
+  <span class="num"><b>02</b> WHAT WE KNOW ABOUT YOU</span>
+  <h2>Nothing.</h2>
+  <p>There is no account and no sign-in. We never ask for your name, email, phone
+  number, contacts or location, and there is nothing in the app that could send
+  them anywhere.</p>
+  <p>Your settings, your profile name and picture, and your recent edits are kept
+  in the app's own private storage on the phone. Clearing the app's data or
+  uninstalling it removes all of it.</p>
 </section>
 
 <section>
-  <span class="num"><b>03</b> YOUR PHOTOS</span>
-  <h2>Processed on the device.</h2>
-  <p>Background removal runs a neural network — MODNet — directly on your phone
-  using ONNX Runtime. Enhancement uses Real-ESRGAN the same way. There is no
-  server in the loop and no internet connection is needed to edit a photo.</p>
-  <p>You choose a photo from your gallery, or send one to the app from another app.
-  The app reads only the file you picked. Finished images are written to your
-  device's own picture storage, where you decide what happens to them.</p>
-</section>
-
-<section>
-  <span class="num"><b>04</b> PERMISSIONS</span>
-  <h2>What the app asks for, and why.</h2>
+  <span class="num"><b>03</b> PERMISSIONS</span>
+  <h2>What the app asks for.</h2>
   <table>
-    <tr><th>Permission</th><th>Why</th></tr>
-    <tr><td><code>INTERNET</code></td>
-        <td>To download the AI model files the first time they are needed, and to
-        talk to Google Play for subscriptions. Never used to send your photos.</td></tr>
-    <tr><td><code>ACCESS_NETWORK_STATE</code></td>
-        <td>To check whether a connection exists before attempting a download, so
-        the app can explain itself instead of failing silently.</td></tr>
-    <tr><td><code>VIBRATE</code></td>
-        <td>The short tap feedback on buttons. Can be switched off in Settings.</td></tr>
-    <tr><td><code>WRITE_EXTERNAL_STORAGE</code><br><span class="pkg">maxSdkVersion 28</span></td>
-        <td>To save finished pictures on Android 9 and older. On Android 10 and
-        newer this permission is not requested at all; the modern media API is
-        used instead.</td></tr>
+    <tr><th>Permission</th><th>What it is for</th></tr>
+    <tr><td><strong>Internet</strong></td>
+        <td>Downloading the AI once, and talking to Google Play about
+        subscriptions. Never used to send your photos.</td></tr>
+    <tr><td><strong>Network state</strong></td>
+        <td>Checking whether you are online before trying that download.</td></tr>
+    <tr><td><strong>Vibration</strong></td>
+        <td>The small tap you feel on buttons. You can switch it off in
+        Settings.</td></tr>
+    <tr><td><strong>Save to gallery</strong></td>
+        <td>Only on Android 9 and older, and only asked when you first save a
+        picture. Say no and everything still works — you can share the picture
+        instead.</td></tr>
   </table>
-  <h3>Not requested</h3>
-  <p>The app does <strong>not</strong> ask for camera, microphone, location,
-  contacts, calendar, phone, SMS, or access to all files. It declares the camera as
-  an optional hardware feature only so it can accept a picture another app sends
-  it; it never opens your camera itself.</p>
+  <div class="note"><strong>Your photos are not a permission.</strong> The app
+  uses Android's own photo picker, so you hand it one picture at a time. It
+  cannot see the rest of your gallery, and it never asks to.</div>
+  <p>The app does not ask for your camera, microphone, location, contacts,
+  calendar, phone or messages.</p>
 </section>
 
 <section>
-  <span class="num"><b>05</b> LIBRARIES</span>
-  <h2>What the app is built from.</h2>
-  <table>
-    <tr><th>Library</th><th>Purpose</th></tr>
-    <tr><td>ONNX Runtime for Android 1.25.1 <span class="pkg">Microsoft</span></td>
-        <td>Runs the AI models on the device.</td></tr>
-    <tr><td>Google Play Billing Library 7.1.1</td>
-        <td>Subscriptions. Payment is handled entirely by Google Play.</td></tr>
-    <tr><td>Google Play In-App Update 2.1.0</td>
-        <td>Checks whether a newer version exists, and opens the store listing.</td></tr>
-    <tr><td>AndroidX — Core, AppCompat, Activity, Lifecycle, ConstraintLayout,
-        SplashScreen, ExifInterface, Print</td>
-        <td>Standard Android building blocks: screens, layout, image rotation data,
-        printing.</td></tr>
-    <tr><td>Material Components 1.13.0 <span class="pkg">Google</span></td>
-        <td>The visual components of the interface.</td></tr>
-    <tr><td>Kotlin Coroutines 1.9.0 <span class="pkg">JetBrains</span></td>
-        <td>Keeps the interface responsive while images are processed.</td></tr>
-  </table>
-  <div class="note">There is no advertising SDK, no analytics SDK, no crash
-  reporting service and no social-network SDK in this app.</div>
-</section>
-
-<section>
-  <span class="num"><b>06</b> NETWORK</span>
-  <h2>Every connection the app makes.</h2>
-  <table>
-    <tr><th>Destination</th><th>When</th><th>What is sent</th></tr>
-    <tr><td><code>huggingface.co</code></td>
-        <td>Once, the first time background removal or enhancement is used.</td>
-        <td>A plain download request for the model file. No photo, no identifier.</td></tr>
-    <tr><td>Google Play services</td>
-        <td>When the premium page is opened, a purchase is made or restored, or an
-        update is checked.</td>
-        <td>Handled by Google Play under
-        <a href="https://policies.google.com/privacy">Google's own privacy policy</a>.</td></tr>
-  </table>
-  <p>Downloaded models are kept on the phone so the download happens only once.
-  All traffic uses HTTPS; the app refuses unencrypted connections.</p>
-</section>
-
-<section>
-  <span class="num"><b>07</b> PAYMENTS</span>
+  <span class="num"><b>04</b> PAYMENTS</span>
   <h2>Google Play handles the money.</h2>
-  <p>Subscriptions are sold through Google Play. Your card details, billing address
-  and payment history are handled by Google and are <strong>never seen by this app
-  or its developer</strong>. The app learns only whether a plan is currently active.</p>
-  <p>Manage or cancel a subscription in the Google Play Store app, under
-  Payments &amp; subscriptions.</p>
+  <p>If you subscribe, Google Play takes the payment. Your card details never
+  reach this app. All the app knows is whether a plan is active.</p>
+  <p>You can cancel any time in the Play Store, under Payments &amp;
+  subscriptions.</p>
 </section>
 
 <section>
-  <span class="num"><b>08</b> CHILDREN</span>
-  <h2>Not directed at children.</h2>
-  <p>This app is a photo-editing tool for a general audience. It is not aimed at
-  children under 13, and because it collects no personal information at all, it
-  collects none from children either.</p>
-</section>
-
-<section>
-  <span class="num"><b>09</b> YOUR RIGHTS</span>
-  <h2>Nothing held, nothing to request.</h2>
-  <p>Rights such as access, correction, portability and erasure apply to data a
-  company holds about you. No such data is held here — everything stays on your
-  device and is under your control.</p>
-  <p>To erase everything the app has stored: clear the app's data in Android
-  Settings, or uninstall it. For purchase records, contact Google Play.</p>
-</section>
-
-<section>
-  <span class="num"><b>10</b> CHANGES</span>
-  <h2>If this policy changes.</h2>
-  <p>If a future version collects or sends something it does not today, this page
-  will be updated before that version is released, and the date at the bottom will
-  change. Continuing to use the app after an update means accepting the revised
-  policy.</p>
-</section>
-
-<section>
-  <span class="num"><b>11</b> CONTACT</span>
+  <span class="num"><b>05</b> CONTACT</span>
   <h2>Questions?</h2>
-  <p>Run into a problem, or have a question about how the app handles your data?
-  Reach out below and we will get back to you.</p>
+  <p>Something not working, or something here not clear? Write to us.</p>
   <div class="card contact">
   <svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#5D3FE8"/><stop offset=".55" stop-color="#B14BD8"/><stop offset="1" stop-color="#E8457C"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="12" fill="url(#g)"/><path d="M14 31l6.5-8 4.6 5.6 3.4-4L34 31z" fill="#fff" opacity=".95"/><circle cx="18.5" cy="17.5" r="3.2" fill="#fff" opacity=".95"/><path d="M29 14.5h7M32.5 11v7" stroke="#fff" stroke-width="2.1" stroke-linecap="round" opacity=".95"/></svg>
   <div class="who">
@@ -269,6 +178,9 @@ footer{
     <div class="pkg">com.aaru.bgremover</div>
   </div>
 </div>
+  <p style="margin-top:18px">A longer version of this policy, with the full
+  technical detail, is published on the web and linked from the app's Play Store
+  listing.</p>
 </section>
 </main>
 <footer>
